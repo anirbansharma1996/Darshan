@@ -1,7 +1,7 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
 
 const protectedRoute = createRouteMatcher([
-  '/',
+   '/',
   '/upcoming',
   '/meeting(.*)',
   '/previous',
@@ -10,12 +10,7 @@ const protectedRoute = createRouteMatcher([
 ]);
 
 export default clerkMiddleware((auth, req) => {
-  if (protectedRoute(req)) {
-    const { userId, redirectToSignIn } = auth();
-    if (!userId) {
-      return redirectToSignIn();
-    }
-  }
+  if (protectedRoute(req)) auth().protect();
 });
 
 export const config = {
