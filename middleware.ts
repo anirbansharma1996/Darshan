@@ -9,9 +9,12 @@ const protectedRoute = createRouteMatcher([
   '/personal-room',
 ]);
 
-export default clerkMiddleware(async (auth, req) => {
+export default clerkMiddleware((auth, req) => {
   if (protectedRoute(req)) {
-    await auth.protect();
+    const { userId, redirectToSignIn } = auth();
+    if (!userId) {
+      return redirectToSignIn();
+    }
   }
 });
 
